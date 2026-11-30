@@ -129,4 +129,4 @@ dotnet run --project Proje6
 ---
 
 ## 🌐 GitHub Bağlantısı
-- **GitHub Repository:** `<BURAYA_GITHUB_REPO_LINKINIZI_YAPISTIRIN>`
+- **GitHub Repository:** [https://github.com/hilalygt/NDP2](https://github.com/hilalygt/NDP2)

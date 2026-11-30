@@ -10,8 +10,7 @@ Bölüm      : Bilgisayar Mühendisliği / Yazılım Mühendisliği
 Ders       : Nesneye Dayalı Programlama (NDP)
 
 GİTHUB REPOSITORY BAĞLANTISI:
-GitHub Linki : [BURAYA GİTHUB REPO LİNKİNİZİ YAPIŞTIRINIZ]
-(Örn: https://github.com/kullaniciadi/NDP2)
+GitHub Linki : https://github.com/hilalygt/NDP2
 
 ================================================================================
                               PROJE GENEL BAKIŞ
