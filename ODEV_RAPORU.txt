@@ -6,227 +6,159 @@
 ÖĞRENCİ BİLGİLERİ:
 Adı Soyadı : [Adınızı ve Soyadınızı Yazınız]
 Öğrenci No : [Öğrenci Numaranızı Yazınız]
-Bölüm      : Bilgisayar Mühendisliği / Yazılım Mühendisliği
-Ders       : Nesneye Dayalı Programlama (NDP)
-
-GİTHUB REPOSITORY BAĞLANTISI:
-GitHub Linki : https://github.com/hilalygt/NDP2
+Ders       : Nesneye Dayalı Programlama II (NDP2)
+Proje Deposu: https://github.com/hilalygt/NDP2
 
 ================================================================================
-                              PROJE GENEL BAKIŞ
+                               1. GİRİŞ VE AMAÇ
 ================================================================================
+Bu ödev çalışmasında, C# dilinde .NET tarafından hazır sunulan koleksiyon sınıfları
+(ArrayList, Queue, Stack, Hashtable, SortedList, List<T>) kullanılmadan; temel 
+veri yapıları mantığı, bellek yönetimi, dinamik dizi yeniden boyutlandırma ve 
+nesneye dayalı programlama (kapsülleme, aşırı yükleme, arayüz implementasyonu) 
+prensipleri kullanılarak 6 adet veri yapısı sınıfı sıfırdan geliştirilmiştir.
 
-Bu ödev kapsamında, C# programlama dilinde .NET'in hazır koleksiyon sınıfları 
-(ArrayList, Queue, Stack, Hashtable, SortedList, List<T>) KULLANILMAKSIZIN, 
-tamamen sıfırdan ve nesneye dayalı programlama prensiplerine uygun olarak 6 farklı
-veri yapısı tasarlanmış ve kodlanmıştır.
-
-Tüm projeler "NDP2.sln" isimli ana çözüm altında toplanmış ve her biri için
-tüm metotların, özelliklerin, indeksleyicilerin ve nümeratörlerin (IEnumerator)
-test edildiği konsol uygulamaları geliştirilmiştir.
+Tüm projeler "NDP2.sln" çözümü altında Proje1'den Proje6'ya kadar modüler olarak
+ayrılmış ve her biri için test senaryolarını içeren Program.cs konsol uygulamaları
+yazılmıştır.
 
 ================================================================================
-                         PROJE PROJELERE GÖRE DETAYLAR
+                           2. GELİŞTİRİLEN PROJELER
 ================================================================================
 
 --------------------------------------------------------------------------------
-1. PROJE 1: NON-GENERİK DİZİLİSTE (ArrayList Yerine)
+PROJE 1: Non-Generik DiziListe (ArrayList Alternatifi)
 --------------------------------------------------------------------------------
-Sınıf Adı: DiziListe
-Yerini Aldığı: System.Collections.ArrayList
-Temel Veri Deposu: object[] _elemanlar (Dinamik dizi)
+Bu projede System.Collections.ArrayList sınıfının işlevini yerine getiren dinamik
+bir dizi yapısı tasarlanmıştır.
 
-Özellikler:
-* ElemanSayisi (Count yerine): Listedeki anlık dolu eleman sayısını döndürür.
-* Kapasite: Arka plandaki dizinin toplam boyutunu döndürür.
-
-Metotlar:
-* <Kurucu>: Parametresiz (varsayılan 4 kapasite) ve int parametreli kurucular.
-* SonaEkle(object deger) (Add yerine): Dizinin sonuna eleman ekler. Dizi dolduğunda 
-  kapasiteyi 2 katına çıkarır.
-* ArayaEkle(int indeks, object deger) (Insert yerine): Belirtilen indeksten 
-  itibaren elemanları sağa kaydırarak araya eleman ekler.
-* Sil(int indeks) (RemoveAt yerine - Overloaded): İndeksteki elemanı silip sola kaydırır.
-* Sil(object deger) (Remove yerine - Overloaded): Değere göre ilk bulunanı siler.
-* VarMi(object deger) (Contains yerine): Eleman varsa true, yoksa false döner.
-* Bul(object deger) (IndexOf yerine): Elemanın indeksini döner, yoksa -1 döner.
-* Sirala() (Sort yerine): IComparable arayüzünü kullanarak QuickSort (Hızlı Sıralama)
-  algoritması ile elemanları artan sırada sıralar.
-* TerCevir() (Reverse yerine): Dizi elemanlarını iki işaretçi tekniğiyle ters çevirir.
-* <Endeksleyici> (this[int indeks]): liste[0] şeklinde doğrudan erişim ve atama sağlar.
-* <Nümeratör> (IEnumerator): IEnumerable ve IEnumerator arayüzlerini uygulayarak 
-  özel "DiziListeNumerateur" sınıfı üzerinden foreach ile gezilmesini sağlar.
-
-Konsol Çıktı Özeti:
-[1] Ekleme: 45, 12, 89, 33, 7 eklendi.
-[2] Araya Ekleme: 2. indekse 99 eklendi.
-[3] Endeksleyici: liste[2] okundu ve 100 olarak güncellendi.
-[4] Bul/VarMi: 33 değeri başarıyla bulundu.
-[5] Sil (Overloaded): Hem indeks (0) hem nesne (100) başarıyla silindi.
-[6] Sirala: [ 7 12 33 89 ] şeklinde küçükten büyüğe sıralandı.
-[7] TerCevir: [ 89 33 12 7 ] şeklinde ters çevrildi.
-[8] Temizle: Eleman sayısı 0 oldu.
+* Veri Yapısı: Arka planda `object[]` tipi dizi kullanılmıştır. Varsayılan kapasite
+  4 olarak belirlenmiş olup, dizi dolduğunda kapasite otomatik olarak iki katına
+  çıkarılmaktadır.
+* Özellikler:
+  - ElemanSayisi: Listenin içindeki aktif eleman sayısını döndürür (Count yerine).
+  - Kapasite: Arka plandaki dizinin anlık toplam boyutunu döndürür.
+* Metotlar ve Tasarım:
+  - SonaEkle(object deger): Elemanı dizinin sonuna ekler.
+  - ArayaEkle(int indeks, object deger): İstenen indeksteki elemanları sağa 
+    kaydırarak araya yerleştirme yapar.
+  - Sil Metotları (Aşırı Yükleme):
+      * Sil(int indeks): Belirtilen indeksteki elemanı çıkarıp diziyi sola kaydırır.
+      * Sil(object deger): Verilen nesneyi doğrusal arama ile bulup siler.
+  - VarMi(object deger) & Bul(object deger): Elemanın varlığını ve ilk indeksini bulur.
+  - Sirala(): IComparable arayüzü desteğiyle elemanları sıralayan QuickSort (Hızlı
+    Sıralama) algoritması uygulanmıştır.
+  - TerCevir(): Dizinin elemanlarını iki işaretçi (two-pointer) tekniği ile ters çevirir.
+  - Endeksleyici (this[int]): DiziListe nesnesine dizi gibi indeksle erişilmesini sağlar.
+  - Nümeratör (IEnumerator): IEnumerable ve IEnumerator arayüzleri el ile kodlanmış,
+    böylece sınıfın foreach döngüsüyle baştan sona gezilebilmesi sağlanmıştır.
 
 --------------------------------------------------------------------------------
-2. PROJE 2: NON-GENERİK KUYRUK (Queue Yerine)
+PROJE 2: Non-Generik Kuyruk (Queue Alternatifi)
 --------------------------------------------------------------------------------
-Sınıf Adı: Kuyruk
-Yerini Aldığı: System.Collections.Queue
-Çalışma Prensibi: FIFO (First In First Out / İlk Giren İlk Çıkar)
-Temel Veri Deposu: Dairesel Tampon (Circular Buffer) - object[] _elemanlar
+Bu projede FIFO (First In First Out - İlk Giren İlk Çıkar) mantığıyla çalışan bir
+kuyruk veri yapısı geliştirilmiştir.
 
-Özellikler:
-* ElemanSayisi (Count yerine): Kuyruktaki anlık eleman sayısını verir.
-* Kapasite: Kuyruğun mevcut dizi boyutunu verir.
-
-Metotlar:
-* KuyrugaGir(object deger) (Enqueue yerine): Kuyruğun sonuna (_son) ekler.
-  Dizi sınırına ulaşıldığında dairesel olarak başa döner; dizi tamamen dolarsa 
-  boyut 2 katına çıkarılır.
-* KuyruktanCik() (Dequeue yerine): Kuyruğun başındaki (_bas) elemanı çıkarır ve döner.
-* Bak() (Peek yerine): Kuyruğun başındaki elemanı çıkarmadan sadece okur.
-* Temizle() (Clear yerine): Kuyruktaki tüm referansları temizler ve sıfırlar.
-* Diziye() (ToArray yerine): FIFO sırasını bozmadan yeni bir object[] dizisi üretir.
-* <Nümeratör>: Kuyruktaki elemanları giriş sırasıyla foreach ile dolaştırır.
-
-Konsol Çıktı Özeti:
-Kuyruğa Ahmet, Mehmet, Ayşe, Fatma, Zeynep girdi.
-Bak() ile ilk elemanın "Ahmet" olduğu görüldü.
-KuyruktanCik() ile sırasıyla Ahmet ve Mehmet çıktı.
-Dairesel tampon mekanizması ile Ali ve Veli eklendi ve Diziye() başarıyla aktarıldı.
+* Veri Yapısı: Eleman çıkarma işlemlerinde diziyi sürekli sola kaydırmanın getireceği
+  O(N) işlem yükünü önlemek amacıyla "Dairesel Tampon" (Circular Buffer) tekniği
+  kullanılmıştır. Kuyruk başı (_bas) ve sonu (_son) modüler aritmetik ile hareket eder.
+* Metotlar:
+  - KuyrugaGir(object deger): Kuyruğun sonuna eleman ekler. Kapasite dolarsa dairesel
+    düzen düzleştirilerek 2 katı büyüklükte yeni diziye aktarılır.
+  - KuyruktanCik(): Kuyruğun başındaki elemanı O(1) maliyetle çıkarıp döndürür.
+  - Bak(): En baştaki elemanı kuyruktan çıkarmadan gösterir.
+  - Temizle(): Kuyruğu sıfırlar ve bellek sızıntısını önlemek için dizi referanslarını boşaltır.
+  - Diziye(): Kuyruktaki elemanları giriş sırasıyla yeni bir `object[]` dizisine aktarır.
+  - Nümeratör: Kuyruğun başından sonuna doğru foreach ile gezinmeyi sağlar.
 
 --------------------------------------------------------------------------------
-3. PROJE 3: NON-GENERİK YIĞIN (Stack Yerine)
+PROJE 3: Non-Generik Yığın (Stack Alternatifi)
 --------------------------------------------------------------------------------
-Sınıf Adı: Yigin
-Yerini Aldığı: System.Collections.Stack
-Çalışma Prensibi: LIFO (Last In First Out / Son Giren İlk Çıkar)
-Temel Veri Deposu: object[] _elemanlar
+Bu projede LIFO (Last In First Out - Son Giren İlk Çıkar) prensibiyle çalışan bir
+yığın veri yapısı geliştirilmiştir.
 
-Özellikler:
-* ElemanSayisi (Count yerine): Yığındaki eleman sayısı.
-
-Metotlar:
-* Doldur(object deger) (Push yerine): Yığının tepesine eleman ekler.
-* Cek() (Pop yerine): Yığının tepesindeki elemanı çıkarır ve döner.
-* Bak() (Peek yerine): Yığının tepesindeki elemanı çıkarmadan okur.
-* Temizle() (Clear yerine): Yığını boşaltır.
-* Diziye() (ToArray yerine): Tepeden tabana doğru LIFO sırasında object[] dizisi döner.
-* <Nümeratör>: Tepeden aşağıya doğru foreach ile gezilmesini sağlar.
-
-Konsol Çıktı Özeti:
-Yığına 10, 20, 30, 40, 50 dolduruldu (Tepede 50 var).
-Bak() -> 50 döndü.
-Cek() -> Önce 50, sonra 40 çıkarıldı.
-Diziye() -> [ 99 30 20 10 ] şeklinde LIFO sırasıyla dizi oluşturuldu.
+* Veri Yapısı: Dinamik büyüyen `object[]` dizisi üzerinde yığın göstergesi mantığı
+  kurulmuştur.
+* Metotlar:
+  - Doldur(object deger): Yığının tepesine yeni eleman yerleştirir.
+  - Cek(): En üstteki elemanı yığından alır, dizi gözünü null yaparak döndürür.
+  - Bak(): En üstteki elemanı çıkarmadan değerini inceler.
+  - Temizle(): Yığındaki tüm elemanları temizler.
+  - Diziye(): Yığının en üstündeki elemandan tabanına doğru LIFO sırasına göre
+    yeni bir dizi oluşturur.
+  - Nümeratör: Foreach döngüsünde yığının tepesinden başlayarak aşağıya doğru gezinir.
 
 --------------------------------------------------------------------------------
-4. PROJE 4: NON-GENERİK HASHTABLO (Hashtable Yerine)
+PROJE 4: Non-Generik HashTablo (Hashtable Alternatifi)
 --------------------------------------------------------------------------------
-Sınıf Adı: HashTablo
-Yerini Aldığı: System.Collections.Hashtable
-Çalışma Prensibi: O(1) Ortalama Erişim. Çarpışmalar (Collision) için 
-Ayrı Zincirleme (Separate Chaining / Bağlı Liste) yöntemi kullanılmıştır.
+Bu projede anahtar-değer (Key-Value) çiftlerini depolayan, ortalama O(1) erişim
+hızına sahip bir hash tablosu tasarlanmıştır.
 
-Özellikler:
-* ElemanSayisi (Count yerine): Toplam anahtar-değer çifti adedi.
-* Anahtarlar (Keys yerine): Tablodaki tüm anahtarların koleksiyonu (ICollection).
-* Degerler (Values yerine): Tablodaki tüm değerlerin koleksiyonu (ICollection).
-
-Metotlar:
-* HashUret(object anahtar): Anahtarın GetHashCode() değerini pozitif kova 
-  indeksine dönüştürür ((hash & 0x7FFFFFFF) % kovaSayisi).
-* Ekle(object anahtar, object deger) (Add yerine): İlgili kovadaki bağlı listenin 
-  başına O(1) hızında ekler. Yük faktörü 0.75'i geçtiğinde kovalar 2 katına çıkarılır.
-* Sil(object anahtar) (Remove yerine): İlgili kovadaki bağlı listeden düğümü siler.
-* Temizle() (Clear yerine): Tüm kovaları boşaltır.
-* <Endeksleyici> (this[object anahtar]): tablo["34"] = "İstanbul" şeklinde okuma/yazma.
-* <Nümeratör>: foreach ile DictionaryEntry olarak anahtar-değer ikililerini döndürür.
-
-Konsol Çıktı Özeti:
-Plaka-şehir eşleşmeleri (34, 06, 35, 16, 07) eklendi.
-HashUret() ile her anahtar için matematiksel kova indeksi hesaplandı.
-"16" (Bursa) tablodan başarıyla silindi.
-Anahtarlar ve Degerler koleksiyonları başarıyla listelendi.
+* Veri Yapısı: Çarpışmaları (Collision) yönetmek amacıyla "Ayrı Zincirleme" (Separate
+  Chaining) yaklaşımı uygulanmıştır. Tablodaki her bir kova (bucket), bağlı liste
+  düğümlerinin (HashDugumu) başlangıç adresini tutar.
+* Metotlar:
+  - HashUret(object anahtar): Anahtarın GetHashCode() sonucunu negatiflikten arındırıp
+    kova boyutuna göre mod alarak [0, Kapasite - 1] aralığında geçerli bir indeks üretir.
+  - Ekle(object anahtar, object deger): Anahtar daha önce eklenmemişse ilgili kovanın
+    başına O(1) sürede ekler. Yük faktörü 0.75'i aştığında tablo kova sayısı 2 katına
+    çıkarılır ve tüm elemanlar yeniden hash'lenir (Rehash).
+  - Sil(object anahtar): İlgili kovadaki bağlı listeden düğümü siler.
+  - Özellikler: Anahtarlar ve Degerler koleksiyonlarını döndüren özellikler eklenmiştir.
+  - Endeksleyici: tablo[anahtar] ile hem okuma hem de güncelleme/ekleme yapılabilir.
+  - Nümeratör: Tablo içindeki tüm anahtar-değer çiftlerini DictionaryEntry olarak
+    foreach ile dolaşılabilir hale getirir.
 
 --------------------------------------------------------------------------------
-5. PROJE 5: NON-GENERİK SIRALILİSTE (SortedList Yerine)
+PROJE 5: Non-Generik SıralıListe (SortedList Alternatifi)
 --------------------------------------------------------------------------------
-Sınıf Adı: SiraliListe
-Yerini Aldığı: System.Collections.SortedList
-Çalışma Prensibi: Paralel diziler (_anahtarlar, _degerler) ve İkili Arama 
-(Binary Search - O(log N)). Elemanlar her zaman anahtarlarına göre sıralı tutulur.
+Bu projede anahtarlarına göre her zaman sıralı kalan bir liste yapısı geliştirilmiştir.
 
-Özellikler:
-* ElemanSayisi (Count yerine): Toplam kayıt adedi.
-* Anahtarlar (Keys yerine): Küçükten büyüğe sıralı anahtarlar dizisi.
-* Degerler (Values yerine): Sıralı anahtarlara karşılık gelen değerler dizisi.
-
-Metotlar:
-* Ekle(object anahtar, object deger) (Add yerine): İkili arama ile doğru sıralı 
-  yeri bulur, elemanları sağa kaydırıp yerleştirir. Otomatik sıralı kalır.
-* Sil(int indeks) (RemoveAt yerine - Overloaded): İndeksteki kaydı siler.
-* Sil(object anahtar) (Remove yerine - Overloaded): Anahtarı ikili aramayla bulup siler.
-* HashUret(object anahtar): Şartnamede istenen anahtar hash üretme metodu.
-* Temizle() (Clear yerine): Tüm listeyi sıfırlar.
-* <Endeksleyici> (this[object anahtar]): Anahtar üzerinden değere erişim/güncelleme.
-* <Nümeratör>: Küçükten büyüğe sıralı şekilde DictionaryEntry döndürür.
-
-Konsol Çıktı Özeti:
-105, 101, 104, 102, 103 nolu öğrenciler karışık sırada eklendi.
-Otomatik olarak 101, 102, 103, 104, 105 şeklinde küçükten büyüğe sıralandı.
-Sil(0) ile en baştaki 101 ve Sil((object)104) ile Mehmet başarıyla silindi.
+* Veri Yapısı: Birbiriyle senkron iki paralel dizi (`_anahtarlar`, `_degerler`)
+  kullanılmıştır.
+* Arama Algoritması: Eleman eklerken veya ararken O(log N) zaman karmaşıklığı sunan
+  "İkili Arama" (Binary Search) algoritması yazılmıştır.
+* Metotlar:
+  - Ekle(object anahtar, object deger): İkili arama yapılarak anahtarın bulunması
+    gereken sıralı indeks hesaplanır; elemanlar sağa kaydırılarak doğru sıraya eklenir.
+  - Sil Metotları (Aşırı Yükleme):
+      * Sil(int indeks): Belirtilen indeksteki kaydı doğrudan siler.
+      * Sil(object anahtar): Anahtarı ikili aramayla bulup siler.
+  - HashUret(object anahtar): Anahtarın hash kodunu döndürür.
+  - Endeksleyici: siraliListe[anahtar] şeklinde anahtara bağlı okuma ve yazma sağlar.
+  - Nümeratör: Elemanları anahtar sırasına göre artan sırada gezdirir.
 
 --------------------------------------------------------------------------------
-6. PROJE 6: GENERİK LİSTE (List<T> Yerine)
+PROJE 6: Generik Liste<T> (List<T> Alternatifi)
 --------------------------------------------------------------------------------
-Sınıf Adı: Liste<T>
-Yerini Aldığı: System.Collections.Generic.List<T>
-Çalışma Prensibi: Tip Güvenli (Type-Safe), Boxing/Unboxing içermeyen Dinamik Dizi (T[]).
+Bu projede tip güvenliğini (Type Safety) sağlayan ve boxing/unboxing maliyetlerini
+ortadan kaldıran generic `Liste<T>` sınıfı geliştirilmiştir.
 
-Özellikler:
-* ElemanSayisi (Count yerine): Listedeki eleman adedi.
-* Kapasite: Dizinin anlık toplam boyutu.
-
-Metotlar:
-* <Kurucu>: Liste<T>() ve Liste<T>(int kapasite).
-* Ekle(T deger) (Add yerine - Overloaded): Listenin sonuna ekler.
-* Ekle(int indeks, T deger) (Insert yerine - Overloaded): Araya ekler.
-* Sil(int indeks) (RemoveAt yerine - Overloaded): İndekse göre siler.
-* Sil(T deger) (Remove yerine - Overloaded): Değere göre siler.
-* VarMi(T deger) (Contains yerine): Elemanın varlığını sorgular (bool).
-* Bul(T deger) (IndexOf yerine): İlk eşleşen indeks numarasını döner.
-* Sirala() (Sort yerine): Comparer<T>.Default ile QuickSort sıralaması yapar.
-* TerCevir() (Reverse yerine): Dizi elemanlarını ters çevirir.
-* <Endeksleyici> (this[int indeks]): sehirler[1] şeklinde tip güvenli get/set.
-* <Nümeratör>: IEnumerable<T> ve IEnumerator<T> ile generics foreach desteği.
-
-Konsol Çıktı Özeti:
-Liste<string> ile şehirler (Trabzon, İstanbul, Ankara, İzmir, Bursa) yönetildi.
-ArayaEkleme, Silme, QuickSort ile alfabetik sıralama ve TerCevir başarıyla çalıştı.
-Ek olarak Liste<int> ile sayısal tip güvenliği ve sıralama test edildi.
+* Veri Yapısı: Generic `T[]` dizisi kullanılmıştır.
+* Metotlar ve Aşırı Yüklemeler:
+  - Ekle Metotları (Aşırı Yükleme):
+      * Ekle(T deger): Listenin sonuna ekleme yapar (Add karşılığı).
+      * Ekle(int indeks, T deger): İstenen indekse araya ekleme yapar (Insert karşılığı).
+  - Sil Metotları (Aşırı Yükleme):
+      * Sil(int indeks): İndekse göre elemanı siler (RemoveAt karşılığı).
+      * Sil(T deger): Değere göre elemanı bulup siler (Remove karşılığı).
+  - VarMi(T deger) & Bul(T deger): EqualityComparer<T>.Default ile tip bağımsız
+    karşılaştırma yaparak arama işlemlerini gerçekleştirir.
+  - Sirala(): Comparer<T>.Default kullanılarak generic QuickSort algoritması ile
+    küçükten büyüğe sıralama yapar.
+  - TerCevir(): Elemanların sırasını tersine çevirir.
+  - Endeksleyici (this[int]): Tip güvenli eleman okuma ve değiştirme sağlar.
+  - Nümeratör: Hem generic `IEnumerator<T>` hem de `IEnumerator` arayüzlerini
+    uygulayarak generic foreach kullanımını destekler.
 
 ================================================================================
-                    GİTHUB'A YÜKLEME ADIMLARI (REHBER)
+                               3. TEST VE SONUÇ
 ================================================================================
+Tüm projeler için Program.cs dosyalarında uç durumları da kapsayan test kodları
+çalıştırılmıştır. Yapılan testlerde; kapasite aşımında dinamik dizi büyütme, 
+araya ekleme-silme sonrası eleman kaydırmaları, dairesel kuyruk indis geçişleri, 
+hash tablosundaki çakışmaların bağlı liste ile çözümü ve sıralama algoritmaları
+başarıyla doğrulanmıştır.
 
-Bu projeyi GitHub hesabınıza yüklemek için aşağıdaki adımları sırasıyla uygulayınız:
-
-1. https://github.com adresine giriş yapınız.
-2. Sağ üstteki "+" simgesine tıklayıp "New repository" seçeneğini seçiniz.
-3. Repository name alanına "NDP2" yazınız. Public veya Private seçip "Create repository" butonuna basınız.
-4. Bilgisayarınızda terminal (PowerShell / Komut İstemi) açarak projenin olduğu klasöre gidiniz:
-   cd "C:\Users\hilal\.gemini\antigravity\scratch\NDP2"
-5. Aşağıdaki komutları sırasıyla çalıştırınız (KULLANICI_ADI yerine kendi GitHub kullanıcı adınızı yazınız):
-   git branch -M main
-   git remote add origin https://github.com/KULLANICI_ADI/NDP2.git
-   git push -u origin main
-6. GitHub repository linkinizi bu dosyanın başındaki "GİTHUB REPOSITORY BAĞLANTISI" alanına yapıştırınız.
-
-================================================================================
-                                 SONUÇ
-================================================================================
-Tüm 6 proje nesneye dayalı programlama prensiplerine (kapsülleme, arayüz uygulama,
-aşırı yükleme, generic mimari) tam uyumlu olarak hatasız ve 0 uyarı ile derlenip
-çalıştırılmıştır. Ödev teslim şartlarının tamamı eksiksiz karşılanmıştır.
+Çözüm (NDP2.sln) 0 hata ve 0 uyarı ile başarıyla derlenmektedir.
 ================================================================================
