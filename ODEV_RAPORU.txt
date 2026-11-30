@@ -1,17 +1,17 @@
-================================================================================
+
                     NESNEYE DAYALI PROGRAMLAMA II (NDP2)
                            DÖNEM PROJE ÖDEVİ RAPORU
-================================================================================
+
 
 ÖĞRENCİ BİLGİLERİ:
-Adı Soyadı : [Adınızı ve Soyadınızı Yazınız]
-Öğrenci No : [Öğrenci Numaranızı Yazınız]
+Adı Soyadı : Hilal Yiğit
+Öğrenci No : 2301060035
 Ders       : Nesneye Dayalı Programlama II (NDP2)
 Proje Deposu: https://github.com/hilalygt/NDP2
 
-================================================================================
+
                                1. GİRİŞ VE AMAÇ
-================================================================================
+
 Bu ödev çalışmasında, C# dilinde .NET tarafından hazır sunulan koleksiyon sınıfları
 (ArrayList, Queue, Stack, Hashtable, SortedList, List<T>) kullanılmadan; temel 
 veri yapıları mantığı, bellek yönetimi, dinamik dizi yeniden boyutlandırma ve 
@@ -22,13 +22,12 @@ Tüm projeler "NDP2.sln" çözümü altında Proje1'den Proje6'ya kadar modüler
 ayrılmış ve her biri için test senaryolarını içeren Program.cs konsol uygulamaları
 yazılmıştır.
 
-================================================================================
                            2. GELİŞTİRİLEN PROJELER
-================================================================================
 
---------------------------------------------------------------------------------
+
+
 PROJE 1: Non-Generik DiziListe (ArrayList Alternatifi)
---------------------------------------------------------------------------------
+
 Bu projede System.Collections.ArrayList sınıfının işlevini yerine getiren dinamik
 bir dizi yapısı tasarlanmıştır.
 
@@ -53,9 +52,9 @@ bir dizi yapısı tasarlanmıştır.
   - Nümeratör (IEnumerator): IEnumerable ve IEnumerator arayüzleri el ile kodlanmış,
     böylece sınıfın foreach döngüsüyle baştan sona gezilebilmesi sağlanmıştır.
 
---------------------------------------------------------------------------------
+
 PROJE 2: Non-Generik Kuyruk (Queue Alternatifi)
---------------------------------------------------------------------------------
+
 Bu projede FIFO (First In First Out - İlk Giren İlk Çıkar) mantığıyla çalışan bir
 kuyruk veri yapısı geliştirilmiştir.
 
@@ -71,9 +70,9 @@ kuyruk veri yapısı geliştirilmiştir.
   - Diziye(): Kuyruktaki elemanları giriş sırasıyla yeni bir `object[]` dizisine aktarır.
   - Nümeratör: Kuyruğun başından sonuna doğru foreach ile gezinmeyi sağlar.
 
---------------------------------------------------------------------------------
+
 PROJE 3: Non-Generik Yığın (Stack Alternatifi)
---------------------------------------------------------------------------------
+
 Bu projede LIFO (Last In First Out - Son Giren İlk Çıkar) prensibiyle çalışan bir
 yığın veri yapısı geliştirilmiştir.
 
@@ -88,9 +87,9 @@ yığın veri yapısı geliştirilmiştir.
     yeni bir dizi oluşturur.
   - Nümeratör: Foreach döngüsünde yığının tepesinden başlayarak aşağıya doğru gezinir.
 
---------------------------------------------------------------------------------
+
 PROJE 4: Non-Generik HashTablo (Hashtable Alternatifi)
---------------------------------------------------------------------------------
+
 Bu projede anahtar-değer (Key-Value) çiftlerini depolayan, ortalama O(1) erişim
 hızına sahip bir hash tablosu tasarlanmıştır.
 
@@ -109,9 +108,9 @@ hızına sahip bir hash tablosu tasarlanmıştır.
   - Nümeratör: Tablo içindeki tüm anahtar-değer çiftlerini DictionaryEntry olarak
     foreach ile dolaşılabilir hale getirir.
 
---------------------------------------------------------------------------------
+
 PROJE 5: Non-Generik SıralıListe (SortedList Alternatifi)
---------------------------------------------------------------------------------
+
 Bu projede anahtarlarına göre her zaman sıralı kalan bir liste yapısı geliştirilmiştir.
 
 * Veri Yapısı: Birbiriyle senkron iki paralel dizi (`_anahtarlar`, `_degerler`)
@@ -128,9 +127,9 @@ Bu projede anahtarlarına göre her zaman sıralı kalan bir liste yapısı geli
   - Endeksleyici: siraliListe[anahtar] şeklinde anahtara bağlı okuma ve yazma sağlar.
   - Nümeratör: Elemanları anahtar sırasına göre artan sırada gezdirir.
 
---------------------------------------------------------------------------------
+
 PROJE 6: Generik Liste<T> (List<T> Alternatifi)
---------------------------------------------------------------------------------
+
 Bu projede tip güvenliğini (Type Safety) sağlayan ve boxing/unboxing maliyetlerini
 ortadan kaldıran generic `Liste<T>` sınıfı geliştirilmiştir.
 
@@ -151,9 +150,9 @@ ortadan kaldıran generic `Liste<T>` sınıfı geliştirilmiştir.
   - Nümeratör: Hem generic `IEnumerator<T>` hem de `IEnumerator` arayüzlerini
     uygulayarak generic foreach kullanımını destekler.
 
-================================================================================
+
                                3. TEST VE SONUÇ
-================================================================================
+
 Tüm projeler için Program.cs dosyalarında uç durumları da kapsayan test kodları
 çalıştırılmıştır. Yapılan testlerde; kapasite aşımında dinamik dizi büyütme, 
 araya ekleme-silme sonrası eleman kaydırmaları, dairesel kuyruk indis geçişleri, 
